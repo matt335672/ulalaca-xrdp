@@ -12,7 +12,7 @@ InputSocketStream::InputSocketStream(UnixSocketBase &socketLike):
 
 }
 
-int InputSocketStream::underflow() {
+unsigned int InputSocketStream::underflow() {
     if (this->gptr() == this->egptr()) {
         auto read = _socket.read(_buffer, MAX_BUFFER_SIZE);
         if (read <= 0) {

@@ -6,7 +6,7 @@ AM_CPPFLAGS = \
   -I$(top_srcdir)/common
 
 AM_CXXFLAGS = \
-  --std=c++17
+  --std=c++20
 
 module_LTLIBRARIES = \
   libulalaca.la

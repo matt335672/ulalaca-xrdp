@@ -9,16 +9,16 @@
 
 #include "UnixSocket.hpp"
 
-class InputSocketStream: public std::basic_streambuf<uint8_t, std::char_traits<uint8_t>> {
+class InputSocketStream: public std::basic_streambuf<char8_t, std::char_traits<char8_t>> {
 public:
     explicit InputSocketStream(UnixSocketBase &socketLike);
 
 protected:
     static const size_t MAX_BUFFER_SIZE = 8192;
     
-    int underflow() override;
+    unsigned int underflow() override;
     
-    uint8_t _buffer[MAX_BUFFER_SIZE];
+    char8_t _buffer[MAX_BUFFER_SIZE];
     UnixSocketBase &_socket;
 };
 
